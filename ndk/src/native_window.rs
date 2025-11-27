@@ -71,6 +71,13 @@ impl rwh_06::HasWindowHandle for NativeWindow {
     }
 }
 
+#[cfg(feature = "rwh_06")]
+impl rwh_06::HasDisplayHandle for NativeWindow {
+    fn display_handle(&self) -> Result<rwh_06::DisplayHandle<'_>, rwh_06::HandleError> {
+        Ok(rwh_06::DisplayHandle::android())
+    }
+}
+
 impl NativeWindow {
     /// Assumes ownership of `ptr`
     ///
